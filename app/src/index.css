@@ -1,0 +1,282 @@
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/GeistMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 18% 7%;
+    --foreground: 0 0% 100%;
+    --card: 216 18% 9%;
+    --card-foreground: 0 0% 100%;
+    --popover: 216 18% 9%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 227 100% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 216 18% 14%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 216 18% 14%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 227 100% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 100% / 0.08;
+    --input: 0 0% 100% / 0.08;
+    --ring: 227 100% 65%;
+    --radius: 0.75rem;
+    --sidebar-background: 216 18% 7%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 227 100% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 18% 14%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 100% / 0.08;
+    --sidebar-ring: 227 100% 65%;
+  }
+
+  body {
+    @apply bg-[#0F1215] text-white antialiased;
+    font-family: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+    @apply border-white/[0.08];
+  }
+}
+
+@layer components {
+  /* ─── Glass Card ─────────────────────────────────────────── */
+  .glass-card {
+    @apply bg-white/[0.03] border border-white/[0.08] rounded-xl;
+    box-shadow:
+      0px 4px 24px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    @apply bg-white/[0.07];
+    box-shadow:
+      0px 8px 32px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* ─── Glass Surface ──────────────────────────────────────── */
+  .glass-surface {
+    @apply bg-white/[0.05] border border-white/[0.10];
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+  }
+
+  /* ─── Liquid Aura Background ─────────────────────────────── */
+  .liquid-aura {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-color: #0F1215;
+    overflow: hidden;
+  }
+
+  .liquid-aura .blob {
+    position: absolute;
+    filter: blur(80px);
+    opacity: 0.8;
+    animation: float 10s infinite ease-in-out;
+    mix-blend-mode: screen;
+  }
+
+  .blob-1 {
+    top: -10%;
+    left: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: #1A1F2E;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    animation-delay: 0s;
+  }
+
+  .blob-2 {
+    top: 20%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: #0D1117;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation-delay: -2s;
+  }
+
+  .blob-3 {
+    bottom: -20%;
+    left: 20%;
+    width: 70vw;
+    height: 70vw;
+    background: #121828;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    animation-delay: -4s;
+  }
+
+  .blob-4 {
+    top: 40%;
+    left: 40%;
+    width: 40vw;
+    height: 40vw;
+    background: #162044;
+    border-radius: 50%;
+    animation-delay: -6s;
+    opacity: 0.4;
+  }
+
+  .liquid-aura::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  /* ─── Spatial Flip Typography ────────────────────────────── */
+  .flip-container {
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+    perspective: 500px;
+  }
+
+  .flip-word {
+    display: inline-block;
+    transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+    transform-style: preserve-3d;
+    transform-origin: 50% 0%;
+    backface-visibility: hidden;
+  }
+
+  .flip-word-back {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+    transform: rotateX(-90deg);
+    transform-origin: 50% 100%;
+    backface-visibility: hidden;
+    color: #4A6DFF;
+  }
+
+  .flip-container:hover .flip-word-front {
+    transform: rotateX(90deg);
+  }
+
+  .flip-container:hover .flip-word-back {
+    transform: rotateX(0deg);
+  }
+
+  /* ─── Scrollbar ──────────────────────────────────────────── */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* ─── Status Badges ──────────────────────────────────────── */
+  .badge-success {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20;
+  }
+
+  .badge-error {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20;
+  }
+
+  .badge-info {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20;
+  }
+
+  .badge-processing {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-500/10 text-purple-400 border border-purple-500/20;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.4;
+    box-shadow: 0 0 20px rgba(74, 109, 255, 0.2);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 40px rgba(74, 109, 255, 0.4);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.4s ease-out forwards;
+}
+
+.animate-flow {
+  animation: flow-dash 1s linear infinite;
+}
